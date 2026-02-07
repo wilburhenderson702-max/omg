@@ -1,0 +1,1293 @@
+for a,b in pairs(game.CoreGui:GetChildren())do
+if b.Name=="WindUI"then
+b:Destroy()
+end
+end
+
+pcall(function()loadstring(game:HttpGet"https://raw.githubusercontent.com/khanh-lol/Ztehub/refs/heads/main/blacklisted.lua")()end)
+
+
+
+local a=identifyexecutor()
+print(a.."Load Zte hub")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+local b=game:GetService"TweenService"
+local c={}
+
+local function createNotification(d,e)
+local f=#c+1
+
+local g=Instance.new"ScreenGui"
+g.Parent=game.Players.LocalPlayer:WaitForChild"PlayerGui"
+g.IgnoreGuiInset=true
+
+local h=Instance.new"Frame"
+h.Parent=g
+h.Size=UDim2.new(0.4,0,0.1,0)
+h.Position=UDim2.new(0.3,0,-0.2,0)
+h.BackgroundColor3=Color3.fromRGB(50,50,50)
+h.BackgroundTransparency=0.3
+h.BorderSizePixel=0
+
+local i=Instance.new"UICorner"
+i.CornerRadius=UDim.new(0.2,0)
+i.Parent=h
+
+local j=Instance.new"ImageLabel"
+j.Parent=h
+j.Size=UDim2.new(0.15,0,0.8,0)
+j.Position=UDim2.new(0.02,0,0.1,0)
+j.BackgroundTransparency=1
+j.Image="rbxassetid://9999999"
+j.ScaleType=Enum.ScaleType.Fit
+
+local k=Instance.new"TextLabel"
+k.Parent=h
+k.Size=UDim2.new(0.8,0,0.4,0)
+k.Position=UDim2.new(0.2,0,0.1,0)
+k.BackgroundTransparency=1
+k.TextColor3=Color3.fromRGB(255,255,255)
+k.Font=Enum.Font.GothamBold
+k.TextScaled=true
+k.Text=d
+
+local l=Instance.new"TextLabel"
+l.Parent=h
+l.Size=UDim2.new(0.8,0,0.4,0)
+l.Position=UDim2.new(0.2,0,0.5,0)
+l.BackgroundTransparency=1
+l.TextColor3=Color3.fromRGB(255,255,255)
+l.Font=Enum.Font.Gotham
+l.TextScaled=true
+l.TextWrapped=true
+l.Text=e
+
+local m=Instance.new"TextLabel"
+m.Parent=h
+m.Size=UDim2.new(0.15,0,0.4,0)
+m.Position=UDim2.new(0.8,0,0.1,0)
+m.BackgroundTransparency=1
+m.TextColor3=Color3.fromRGB(255,255,255)
+m.Font=Enum.Font.GothamBold
+m.TextScaled=true
+m.Text="Now"
+
+local n=Instance.new"Sound"
+n.Parent=h
+n.SoundId="rbxassetid://99"
+n.Volume=1
+n:Play()
+
+local o=b:Create(
+h,
+TweenInfo.new(0.5,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),
+{Position=UDim2.new(0.3,0,0.1+(f-1)*0.12,0)}
+)
+
+local p=b:Create(
+h,
+TweenInfo.new(0.5,Enum.EasingStyle.Quart,Enum.EasingDirection.In),
+{Position=UDim2.new(0.3,0,-0.2,0)}
+)
+
+table.insert(c,h)
+
+o:Play()
+o.Completed:Connect(function()
+for q=5,1,-1 do
+m.Text=tostring(q).."s"
+wait(1)
+end
+p:Play()
+p.Completed:Connect(function()
+table.remove(c,1)
+for q,r in ipairs(c)do
+b:Create(
+r,
+TweenInfo.new(0.3,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),
+{Position=UDim2.new(0.3,0,0.1+(q-1)*0.12,0)}
+):Play()
+end
+h:Destroy()
+end)
+end)
+end
+
+
+
+
+
+game.Players.PlayerAdded:Connect(function(d)
+if d.Name=="Zte_Hub"then
+createNotification("Zte hub!","Owner was here")
+end
+end)
+
+for d,e in pairs(game.Players:GetPlayers())do
+if e.Name=="Zte_Hub"then
+createNotification("Zte hub!","Owner was here")
+end
+end
+
+
+
+
+local d=loadstring(game:HttpGet"https://github.com/Footagesus/WindUI/releases/latest/download/main.lua")()
+
+local e=d:CreateWindow{
+Title="Zte hub Beta",
+Icon="rbxassetid://117568698820936",
+Author="39Q",
+Folder="ztehub",
+Size=UDim2.fromOffset(60,60),
+Transparent=true,
+Theme="Dark",
+SideBarWidth=200,
+HasOutline=false,
+}
+
+
+e:EditOpenButton{
+Title="Open UI Button",
+Icon="image-upscale",
+CornerRadius=UDim.new(0,10),
+StrokeThickness=3,
+Color=ColorSequence.new(
+Color3.fromHex"FF0F7B",
+Color3.fromHex"F89B29"
+)
+}
+
+
+local f=e:Tab{
+Title="Player Settings",
+Icon="settings",
+}
+
+
+f:Slider{
+Title="Walk Speed",
+Step=1,
+Value={
+Min=16,
+Max=300,
+Default=16,
+},
+Callback=function(g)
+local h=game.Players.LocalPlayer
+if h.Character and h.Character:FindFirstChild"Humanoid"then
+h.Character.Humanoid.WalkSpeed=g
+end
+end,
+}
+
+
+f:Slider{
+Title="Jump Power",
+Step=1,
+Value={
+Min=50,
+Max=500,
+Default=50,
+},
+Callback=function(g)
+local h=game.Players.LocalPlayer
+if h.Character and h.Character:FindFirstChild"Humanoid"then
+h.Character.Humanoid.JumpPower=g
+end
+end,
+}
+
+
+f:Slider{
+Title="Field of View (POV)",
+Step=1,
+Value={
+Min=20,
+Max=120,
+Default=70,
+},
+Callback=function(g)
+game.Workspace.Camera.FieldOfView=g
+end,
+}
+
+
+f:Slider{
+Title="Gravity",
+Step=1,
+Value={
+Min=0,
+Max=196.2,
+Default=196.2,
+},
+Callback=function(g)
+game.Workspace.Gravity=g
+end,
+}
+
+
+
+local g=e:Tab{
+Title="Home",
+Icon="house",
+}
+
+
+g:Button{
+Title="Reset Character",
+Desc="Maybe anti freeze, jail, void,...",
+Callback=function()
+local h=game.Players.LocalPlayer
+local i=h.Character or h.CharacterAdded:Wait()
+local j=i:FindFirstChild"Humanoid"
+if j then
+j.Health=0
+end
+end,
+}
+
+
+
+g:Toggle{
+Title="Fly",
+Desc="",
+Value=false,
+Callback=function(h)
+local i=game.Players.LocalPlayer
+i:SetAttribute("Flying",h)
+end,
+}
+
+
+local h=game:GetService"TextChatService"
+local i=game:GetService"Players"
+
+
+local function getTimeStamp()
+local j=os.date"*t"
+return string.format("%02d:%02d:%02d",j.hour,j.min,j.sec)
+end
+
+local j=false
+local k=false
+
+
+local function displayChatSpyMessage(l,m)
+local n=h.TextChannels:FindFirstChild"RBXSystem"
+if n then
+local o=l.DisplayName
+local p=l.Name
+local q=getTimeStamp()
+n:DisplaySystemMessage(
+string.format("[%s/%s]: %s (%s)",o,p,m,q)
+)
+end
+end
+
+
+local function connectPlayerChat(l)
+l.Chatted:Connect(function(m)
+if j and(m:find";"or m:find"/w"or m:find"%.%.")then
+displayChatSpyMessage(l,m)
+end
+end)
+end
+
+
+i.PlayerAdded:Connect(function(l)
+connectPlayerChat(l)
+end)
+
+
+for l,m in ipairs(i:GetPlayers())do
+connectPlayerChat(m)
+end
+
+
+local l=i.LocalPlayer
+if l then
+l.Chatted:Connect(function(m)
+if k and(m:find";"or m:find"/w"or m:find"%.%.")then
+displayChatSpyMessage(l,m)
+end
+end)
+end
+
+
+g:Toggle{
+Title="Global Chat Spy",
+Default=false,
+Callback=function(m)
+j=m
+end
+}
+
+
+g:Toggle{
+Title="Local Player Chat Spy",
+Default=false,
+Callback=function(m)
+k=m
+end
+}
+
+
+
+
+
+local m=e:Tab{
+Title="Anti",
+Icon="folder",
+}
+
+
+local n=false
+local o=false
+local p
+local q=game.Players.LocalPlayer
+
+
+local function savePosition()
+local r=q.Character
+if r then
+local s=r:FindFirstChild"HumanoidRootPart"
+if s then
+p=s.Position
+end
+end
+end
+
+
+local function resetAndTeleportBack()
+local r=q.Character
+if r then
+local s=r:FindFirstChildOfClass"Humanoid"
+if s then
+s.Health=0
+q.CharacterAdded:Wait()
+wait(0.1)
+
+r=q.Character
+local t=r:FindFirstChild"HumanoidRootPart"
+if t and p then
+t.CFrame=CFrame.new(p)
+end
+end
+end
+end
+
+
+m:Toggle{
+Title="Anti Froze",
+Decs="",
+Value=false,
+Callback=function(r)
+n=r
+spawn(function()
+while n do
+local s=q.Character
+if s then
+local t=s:FindFirstChild"HumanoidRootPart"
+if t and t.Anchored then
+resetAndTeleportBack()
+end
+end
+wait(0.1)
+end
+end)
+end,
+}
+
+
+m:Toggle{
+Title="Anti Invisible",
+Decs="",
+Value=false,
+Callback=function(r)
+o=r
+spawn(function()
+while o do
+local s=q.Character
+if s and s:FindFirstChild"Head"then
+local t=s.Head
+if t.Transparency==1 then
+resetAndTeleportBack()
+end
+end
+wait(0.1)
+end
+end)
+end,
+}
+
+
+spawn(function()
+while true do
+wait(0.5)
+savePosition()
+end
+end)
+
+
+local r=false
+local s=false
+local t=false
+local u=false
+
+m:Toggle{
+Title="anti Blind",
+Value=false,
+Callback=function(v)
+r=v
+
+while r do
+local w=game.Players.LocalPlayer
+if w and w:FindFirstChild"PlayerGui"and w.PlayerGui:FindFirstChild"Blind"then
+w.PlayerGui.Blind.Enabled=false
+end
+wait(0.1)
+end
+end,
+}
+
+
+m:Toggle{
+Title="Anti Colorless",
+Value=false,
+Callback=function(v)
+s=v
+
+while s do
+if game.Lighting then
+game.Lighting.RGB.Enabled=false
+end
+wait(0.1)
+end
+end,
+}
+
+
+m:Toggle{
+Title="Anti myopic",
+Value=false,
+Callback=function(v)
+t=v
+
+while t do
+if game.Lighting then
+game.Lighting.Blur.Enabled=false
+end
+wait(0.1)
+end
+end,
+}
+
+
+m:Toggle{
+Title="Anti fog",
+Value=false,
+Callback=function(v)
+u=v
+
+while u do
+if game.Lighting then
+game.Lighting.Fog.Density=0
+end
+wait(0.1)
+end
+end,
+}
+
+
+local v=e:Tab{
+Title="Gear",
+Icon="folder",
+}
+local w={
+78730532,1103011681,71037101,91360104,18474459,159229806,80661504,99119240,69499437,
+120307951,108158379,73829193,93136802,139577901,233520257,2544549379,80597060,10472779,
+169602010,178076989,94794847,139578207,10468797,439988813,82357123,243007180,26013203,
+42845853,283756680,86494893,93136746,97885508,15932306,11999247,12890798,12562495,
+88885539,25741198,83021197,12902404,125013830,60888200,1208300973,398122525,225921000,
+398675172,253519495,211944997,268533852,223785473,"81154592","790979662","101191388",
+"139574344","94794774","30392263","28277486","147143863","16895215","77443491","68603151",
+"16641274","45754061","162857357","2549005282","11956382","31839337","2002056831",
+"1227732454","116040770","2649068009","116040828","125013849","110789105","37816777",
+"156467990","2010630652","17237662","1001541309","566780253","88146505","782684707",
+"33866728","163352376","2230347432","94794833","29099749","104642566","579868200",
+"82357079","124126528","16722267","28664212","25162389","94233286","97885552",
+"1178843200","113299590","69209924","119917513","89487903","143517948","107458461",
+"106701619","136172718","90718350","180298414","48596305","284135286","583030187",
+"80576928","517827962","16924676","29532138","114687236","236438668","98411393",
+"1340206957","22596452","16726030","40493590","2463674178","90718686","34870758",
+"87361995","72644644","49491736","33866846","97161295","154727251","44116233",
+"35683911","47871635","76170545","1402292509","257343434","225921650","68539623",
+"202039834","268586231","163351579","110337853","100472084","193769809","173751087",
+"87361662","16979083","44115926","169669671","55301897","122278207","20064349",
+"52625744","477910063","1102656209","19328185","27494652","32355966","3381451677",
+"14719505","402304782","15668963","51346471","501942750","11719016","30847733",
+"29100449","50937815","114687223","119101539","15176169","118281609","549915884",
+"31839411","116693735","47597835","37821008","176087640","83704154","31314849",
+"314534854","120749528","46360920","181356054","45177979"
+}
+
+v:Button{
+Title="Many gear",
+Desc="Get many gear (30+)",
+Callback=function()
+for x,y in ipairs(w)do
+Game.Players:Chat(";gear me "..y)
+wait(0.35)
+end
+
+end,
+}
+
+local x=e:Tab{
+Title="Op tab",
+Icon="shield",
+}
+
+
+
+
+local y=game.Players.LocalPlayer
+local z=y.Character or y.CharacterAdded:Wait()
+local A=y:FindFirstChild"Backpack"
+
+
+local B=false
+local C=false
+
+
+local D={"Build","Delete","Paint","Shape","Shovel","Sign"}
+
+
+local function equipTools()
+while B do
+for E,F in ipairs(workspace:GetChildren())do
+if F:IsA"Tool"and z:FindFirstChild"Humanoid"then
+z.Humanoid:EquipTool(F)
+end
+end
+task.wait(0.1)
+end
+end
+
+
+local function grabArkenstoneOnce()
+for E,F in ipairs(workspace:GetChildren())do
+if F:IsA"Tool"and F.Name=="The Arkenstone"and z:FindFirstChild"Humanoid"then
+z.Humanoid:EquipTool(F)
+break
+end
+end
+end
+
+
+local function loopChatAndDropTools()
+while C do
+game.Players:Chat";bkit me"
+
+
+local E=A:FindFirstChild"The Arkenstone"
+if E and E:IsA"Tool"then
+E.Parent=y.Character
+end
+
+
+for F,G in pairs(A:GetChildren())do
+if G:IsA"Tool"and table.find(D,G.Name)then
+G.Parent=y.Character
+end
+end
+
+task.wait(0.01)
+
+
+local F={}
+for G,H in pairs(z:GetChildren())do
+if H:IsA"Tool"and table.find(D,H.Name)then
+table.insert(F,H)
+end
+end
+
+for G,H in pairs(F)do
+H.Parent=game.Workspace
+end
+
+task.wait(0.01)
+end
+end
+
+
+y.CharacterAdded:Connect(function(E)
+z=E
+if B then task.spawn(equipTools)end
+if C then task.spawn(loopChatAndDropTools)end
+end)
+
+
+x:Toggle{
+Title="Auto Grab Tools",
+Decs="Grabs all tools in the game (thank to cairofreakmind)",
+Value=false,
+Callback=function(E)
+B=E
+if E then task.spawn(equipTools)end
+end,
+}
+
+x:Button{
+Title="Grab enlighten",
+Decs="Grab enlighten in game",
+Callback=function()
+grabArkenstoneOnce()
+end,
+}
+
+x:Toggle{
+Title="Spam Trash tool",
+Decs="Maybe crash grab tool too !",
+Value=false,
+Callback=function(E)
+C=E
+if E then task.spawn(loopChatAndDropTools)end
+end,
+}
+
+
+local E=e:Tab{
+Title="Command Spammer",
+Icon="message-square",
+}
+
+
+local F=""
+local G=0.1
+local H=false
+local I=false
+local J
+local K
+
+
+E:Input{
+Title="Command Input",
+Decs="Enter the command to spam.",
+Value="",
+PlaceholderText="Enter command...",
+ClearTextOnFocus=true,
+Callback=function(L)
+F=L
+end,
+}
+
+
+E:Input{
+Title="Spam Interval (Seconds)",
+Decs="Set the time between spams.",
+Value=tostring(G),
+PlaceholderText="Enter time in seconds...",
+ClearTextOnFocus=true,
+Callback=function(L)
+local M=tonumber(L)
+if M then
+G=math.max(M,0.01)
+end
+end,
+}
+
+
+E:Toggle{
+Title="Spam Command",
+Decs="Maybe get caught from chatlogs (old chat spam)",
+Value=false,
+Callback=function(L)
+H=L
+if H then
+J=task.spawn(function()
+while H do
+if F~=""then
+game.Players:Chat(F)
+end
+task.wait(G)
+end
+end)
+else
+if J then
+task.cancel(J)
+end
+end
+end,
+}
+
+
+E:Toggle{
+Title="Spam Command (No logger)",
+Decs="Best abuse",
+Value=false,
+Callback=function(L)
+I=L
+if I then
+K=task.spawn(function()
+while I do
+if F~=""then
+game:GetService"TextChatService".TextChannels.RBXSystem:SendAsync(F)
+end
+task.wait(G)
+end
+end)
+else
+if K then
+task.cancel(K)
+end
+end
+end,
+}
+
+
+local L=""
+local M=""
+local N=0.1
+local O=false
+local P=false
+local Q
+local R
+
+
+E:Input{
+Title="Command 1 Input",
+Decs="Enter the first command to spam.",
+Value="",
+PlaceholderText="Enter command 1...",
+ClearTextOnFocus=true,
+Callback=function(S)
+L=S
+end,
+}
+
+
+E:Input{
+Title="Command 2 Input",
+Decs="Enter the second command to spam.",
+Value="",
+PlaceholderText="Enter command 2...",
+ClearTextOnFocus=true,
+Callback=function(S)
+M=S
+end,
+}
+
+
+E:Input{
+Title="Dup Command Spam Interval (Seconds)",
+Decs="Set the time between spams for both commands.",
+Value=tostring(N),
+PlaceholderText="Enter time in seconds...",
+ClearTextOnFocus=true,
+Callback=function(S)
+local T=tonumber(S)
+if T then
+N=math.max(T,0.01)
+end
+end,
+}
+
+
+E:Toggle{
+Title="Dup Command Spam",
+Decs="Old dup spam command",
+Value=false,
+Callback=function(S)
+O=S
+if O then
+Q=task.spawn(function()
+while O do
+if L~=""then
+game.Players:Chat(L)
+end
+task.wait(N)
+
+if M~=""then
+game.Players:Chat(M)
+end
+task.wait(N)
+end
+end)
+else
+if Q then
+task.cancel(Q)
+end
+end
+end,
+}
+
+
+E:Toggle{
+Title="Dup Command Spam (No logger)",
+Decs="Op!",
+Value=false,
+Callback=function(S)
+P=S
+if P then
+R=task.spawn(function()
+while P do
+if L~=""then
+game:GetService"TextChatService".TextChannels.RBXSystem:SendAsync(L)
+end
+task.wait(N)
+
+if M~=""then
+game:GetService"TextChatService".TextChannels.RBXSystem:SendAsync(M)
+end
+task.wait(N)
+end
+end)
+else
+if R then
+task.cancel(R)
+end
+end
+end,
+}
+
+
+
+
+
+
+
+local S=e:Tab{
+Title="Build",
+Icon="building",
+}
+
+
+S:Section{
+Title="Auto build",
+TextXAlignment="Left",
+TextSize=17,
+}
+
+
+
+
+local T=false
+local U="Head"
+local V="normal"
+
+
+local function equipBuildTool()
+local W=game.Players.LocalPlayer
+local X=W.Character
+if not X then return end
+
+local Y=W:FindFirstChild"Backpack"
+if not Y then return end
+
+
+local Z=X:FindFirstChild"Build"or Y:FindFirstChild"Build"
+if Z then
+Z.Parent=X
+end
+end
+
+
+local function placeBlock()
+local W=game.Players.LocalPlayer
+local X=W.Character
+if not X then return end
+
+
+local Y=X:FindFirstChild(U)
+if not Y then return end
+
+
+equipBuildTool()
+
+
+local Z={
+[1]=workspace:WaitForChild"Beach",
+[2]=Enum.NormalId.Top,
+[3]=Y.Position,
+[4]=V
+}
+
+
+if X:FindFirstChild"Build"and X.Build:FindFirstChild"Script"then
+X.Build.Script.Event:FireServer(unpack(Z))
+end
+end
+
+
+local function autoBuildLoop()
+while T do
+placeBlock()
+task.wait()
+end
+end
+S:Dropdown{
+Title="Chosen part to build",
+Desc="part in player",
+Multi=false,
+AllowNone=true,
+Values={"Head","Torso","HumanoidRootPart"},
+Callback=function(W)
+U=W
+end
+}
+
+
+S:Dropdown{
+Title="Size",
+Desc="Mini size or normal",
+Multi=false,
+AllowNone=true,
+Values={"normal","mini"},
+Callback=function(W)
+V=W
+end
+}
+
+
+
+
+
+
+
+S:Toggle{
+Title="Auto Build",
+Value=false,
+Callback=function(W)
+T=W
+if W then
+equipBuildTool()
+task.spawn(autoBuildLoop)
+end
+end
+}
+
+
+
+S:Section{
+Title="Auto spray",
+TextXAlignment="Left",
+TextSize=17,
+}
+
+
+local W=false
+local X=false
+local Y=false
+local Z=10
+local _="Zte"
+local aa={}
+local ab=10
+
+
+local ac={
+Enum.NormalId.Front,
+Enum.NormalId.Left,
+Enum.NormalId.Top,
+Enum.NormalId.Right,
+Enum.NormalId.Back,
+Enum.NormalId.Bottom
+}
+
+
+local function equipTool(ad)
+local ae=game.Players.LocalPlayer
+local af=ae:FindFirstChild"Backpack"
+if not af then return end
+
+local ag=af:FindFirstChild(ad)
+if ag then
+
+ae.Character.Humanoid:EquipTool(ag)
+
+
+end
+end
+
+
+local function sprayBlockSequentially(ad)
+local ae=game.Players.LocalPlayer
+local af=ae.Character:FindFirstChild"Paint"
+
+if not af or not af:FindFirstChild"Script"then
+
+return
+end
+
+local ag=af.Script:FindFirstChild"Event"
+if not ag then
+
+return
+end
+
+for ah,ai in ipairs(ac)do
+local aj={
+[1]=ad,
+[2]=ai,
+[3]=ad.Position,
+[4]="both \240\159\164\157",
+[5]=nil,
+[6]="spray",
+[7]=_
+}
+ag:FireServer(unpack(aj))
+task.wait()
+end
+end
+
+
+local function deleteBlock(ad)
+local ae=game.Players.LocalPlayer
+local af=ae.Character:FindFirstChild"Delete"
+
+if not af or not af:FindFirstChild"Script"then
+
+return
+end
+
+local ag=af.Script:FindFirstChild"Event"
+if not ag then
+
+return
+end
+
+local ah={
+[1]=ad,
+[2]=ad.Position
+}
+ag:FireServer(unpack(ah))
+end
+
+
+local function sprayBlocksInRadius1()
+local ad=game.Players.LocalPlayer
+local ae=ad.Character or ad.CharacterAdded:Wait()
+local af=ae:FindFirstChild"HumanoidRootPart"
+
+if not af then
+
+return
+end
+
+for ag,ah in ipairs(workspace:GetDescendants())do
+if ah:IsA"Part"or ah:IsA"MeshPart"and ah.Name=="Brick"then
+if(ah.Position-af.Position).Magnitude<=Z then
+sprayBlockSequentially(ah)
+end
+end
+end
+end
+
+
+local function sprayBlocksInRadius2()
+local ad=game.Players.LocalPlayer
+local ae=ad.Character or ad.CharacterAdded:Wait()
+local af=ae:FindFirstChild"HumanoidRootPart"
+
+if not af then
+
+return
+end
+
+for ag,ah in ipairs(workspace:GetDescendants())do
+if ah:IsA"Part"or ah:IsA"MeshPart"and ah.Name=="Brick"then
+if(ah.Position-af.Position).Magnitude<=Z and not aa[ah]then
+aa[ah]=true
+sprayBlockSequentially(ah)
+end
+end
+end
+end
+
+
+local function deleteBlocksInRadius()
+local ad=game.Players.LocalPlayer
+local ae=ad.Character or ad.CharacterAdded:Wait()
+local af=ae:FindFirstChild"HumanoidRootPart"
+
+if not af then
+return
+end
+
+for ag,ah in ipairs(workspace:GetDescendants())do
+if ah:IsA"Part"or ah:IsA"MeshPart"and ah.Name=="Brick"then
+if(ah.Position-af.Position).Magnitude<=ab then
+deleteBlock(ah)
+task.wait()
+end
+end
+end
+end
+
+
+local function autoSprayLoop1()
+equipTool"Paint"
+while W do
+sprayBlocksInRadius1()
+task.wait()
+end
+end
+
+local function autoSprayLoop2()
+equipTool"Paint"
+aa={}
+while X do
+sprayBlocksInRadius2()
+task.wait()
+end
+end
+
+local function autoDeleteLoop()
+equipTool"Delete"
+while Y do
+deleteBlocksInRadius()
+task.wait()
+end
+end
+
+
+
+S:Toggle{
+Title="Enable Spray 1 (bug)",
+Default=false,
+Callback=function(ad)
+W=ad
+X=false
+if ad then
+spawn(autoSprayLoop1)
+end
+end
+}
+
+
+S:Toggle{
+Title="Enable Spray 2",
+Default=false,
+Callback=function(ad)
+X=ad
+W=false
+if ad then
+spawn(autoSprayLoop2)
+end
+end
+}
+
+
+S:Input{
+Title="Enter text or image id for spray",
+Default="Zte",
+PlaceholderText="Zte",
+ClearTextOnFocus=false,
+Callback=function(ad)
+_=tostring(ad)
+end
+}
+
+
+S:Input{
+Title="Spray Radius",
+Default="10",
+PlaceholderText="10",
+ClearTextOnFocus=false,
+Callback=function(ad)
+Z=tonumber(ad)or 10
+end
+}
+
+
+S:Section{
+Title="Auto anchor block",
+TextXAlignment="Left",
+TextSize=17,
+}
+
+
+local ad=false
+local ae=10
+local af={}
+
+
+local function equipTool(ag)
+local ah=game.Players.LocalPlayer
+local ai=ah:FindFirstChild"Backpack"
+if not ai then return end
+
+local aj=ai:FindFirstChild(ag)
+if aj then
+ah.Character.Humanoid:EquipTool(aj)
+end
+end
+
+
+local function anchorBlock(ag)
+local ah=game.Players.LocalPlayer
+local ai=ah.Character:FindFirstChild"Paint"
+
+if not ai or not ai:FindFirstChild"Script"then
+return
+end
+
+local aj=ai.Script:FindFirstChild"Event"
+if not aj then
+return
+end
+
+local ak={
+[1]=ag,
+[2]=Enum.NormalId.Back,
+[3]=ag.Position,
+[4]="both \240\159\164\157",
+[5]=Color3.new(0.8784313797950745,0.8784313797950745,0.43921568989753723),
+[6]="anchor",
+[7]=""
+}
+
+aj:FireServer(unpack(ak))
+end
+
+
+local function anchorBlocksInRadius()
+local ag=game.Players.LocalPlayer
+local ah=ag.Character or ag.CharacterAdded:Wait()
+local ai=ah:FindFirstChild"HumanoidRootPart"
+
+if not ai then return end
+
+for aj,ak in ipairs(workspace:GetDescendants())do
+if ak:IsA"Part"or ak:IsA"MeshPart"and ak.Name=="Brick"then
+if(ak.Position-ai.Position).Magnitude<=ae and not af[ak]then
+af[ak]=true
+anchorBlock(ak)
+end
+end
+end
+end
+
+
+local function autoAnchorLoop()
+equipTool"Paint"
+af={}
+while ad do
+anchorBlocksInRadius()
+task.wait()
+end
+end
